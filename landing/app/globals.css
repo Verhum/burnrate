@@ -17,7 +17,7 @@
 
   --color-primary: #F5F2ED;
   --color-dim: #8A8378;
-  --color-muted: #6B6560;
+  --color-muted: #8A847E;
 
   --font-*: initial;
   --font-mono: "SF Mono", "JetBrains Mono", "Cascadia Code", "Fira Code",
@@ -43,4 +43,20 @@
     background-color: rgba(245, 158, 11, 0.3);
     color: var(--color-gold);
   }
+}
+
+/* One clear focus ring for keyboard users, on every background. */
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
+}
+
+/* Skip link target: focused by script, not a control. */
+main:focus {
+  outline: none;
+}
+
+/* Keep a focused or linked element clear of the sticky header. */
+html {
+  scroll-padding-top: 5rem;
 }

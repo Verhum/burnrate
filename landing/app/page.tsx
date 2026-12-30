@@ -3,7 +3,11 @@ import { DownloadLink } from "@/components/download-link";
 
 export default function HomePage() {
   return (
-    <main className="min-h-dvh">
+    <div className="min-h-dvh">
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:bg-amber focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-bg">
+        Skip to content
+      </a>
+
       {/* ── Nav ── */}
       <header className="sticky top-0 z-50 border-b border-raised bg-bg/80 backdrop-blur-md">
         <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-5">
@@ -21,6 +25,7 @@ export default function HomePage() {
         </div>
       </header>
 
+      <main id="main" tabIndex={-1}>
       {/* ── Hero ── */}
       <section className="relative overflow-hidden">
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_-20%,rgba(245,158,11,0.08),transparent)]" />
@@ -52,41 +57,41 @@ export default function HomePage() {
           <div className="flex flex-col items-center gap-6 md:flex-row md:items-stretch md:gap-0">
             <div className="w-full flex-1 border-2 border-raised bg-surface p-8">
               <span className="text-3xl font-bold text-amber">1</span>
-              <h3 className="mt-2 text-xl font-bold text-primary">Add</h3>
+              <h2 className="mt-2 text-xl font-bold text-primary">Add</h2>
               <p className="mt-2 text-sm leading-relaxed text-dim font-sans">
                 Describe the task. Pick the repo.
               </p>
             </div>
 
-            <div className="hidden items-center px-3 text-amber md:flex">&rarr;</div>
+            <div aria-hidden="true" className="hidden items-center px-3 text-amber md:flex">&rarr;</div>
 
             <div className="w-full flex-1 border-2 border-raised bg-surface p-8">
               <span className="text-3xl font-bold text-amber">2</span>
-              <h3 className="mt-2 text-xl font-bold text-primary">Execute</h3>
+              <h2 className="mt-2 text-xl font-bold text-primary">Execute</h2>
               <p className="mt-2 text-sm leading-relaxed text-dim font-sans">
                 Quota opens. Agents launch in isolated worktrees.
               </p>
             </div>
 
             <div className="hidden flex-col items-center justify-center gap-2 px-4 text-amber md:flex">
-              <span>&rarr;</span>
-              <span className="text-[10px] font-bold uppercase tracking-[2px] text-amber/60">loop</span>
-              <span>&larr;</span>
+              <span aria-hidden="true">&rarr;</span>
+              <span className="text-[10px] font-bold uppercase tracking-[2px] text-amber/80">loop</span>
+              <span aria-hidden="true">&larr;</span>
             </div>
 
             <div className="w-full flex-1 border-2 border-raised bg-surface p-8">
               <span className="text-3xl font-bold text-amber">3</span>
-              <h3 className="mt-2 text-xl font-bold text-primary">Review</h3>
+              <h2 className="mt-2 text-xl font-bold text-primary">Review</h2>
               <p className="mt-2 text-sm leading-relaxed text-dim font-sans">
                 Each task ships a branch and draft PR. Review and comment.
               </p>
             </div>
 
-            <div className="hidden items-center px-3 text-amber md:flex">&rarr;</div>
+            <div aria-hidden="true" className="hidden items-center px-3 text-amber md:flex">&rarr;</div>
 
             <div className="w-full flex-1 border-2 border-amber/30 bg-surface p-8">
               <span className="text-3xl font-bold text-sage">4</span>
-              <h3 className="mt-2 text-xl font-bold text-primary">Done</h3>
+              <h2 className="mt-2 text-xl font-bold text-primary">Done</h2>
               <p className="mt-2 text-sm leading-relaxed text-dim font-sans">
                 Approve the PR. Ship to prod.
               </p>
@@ -123,6 +128,8 @@ export default function HomePage() {
         </div>
       </section>
 
+      </main>
+
       {/* ── Footer ── */}
       <footer className="border-t border-raised">
         <div className="mx-auto flex max-w-5xl flex-col gap-4 px-5 py-6 sm:flex-row sm:items-center sm:justify-between">
@@ -139,6 +146,7 @@ export default function HomePage() {
               className="text-dim transition hover:text-amber"
             >
               Verifiably Human Inc
+              <span className="sr-only"> (opens in a new tab)</span>
             </a>
           </p>
         </div>
@@ -151,7 +159,7 @@ export default function HomePage() {
           </p>
         </div>
       </footer>
-    </main>
+    </div>
   );
 }
 
